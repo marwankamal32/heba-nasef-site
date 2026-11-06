@@ -11,9 +11,9 @@ const SPEAK_AFTER_MS = 1200; // she speaks once the visitor has stopped for a mo
  * The first `intro` frames play once (raising the arm), then the rest loop back and forth.
  */
 const POSES = {
-  wave: { frames: 6, intro: 2, fps: 5 },
+  wave: { frames: 6, intro: 2, fps: 3.4 },
   point: { frames: 5, intro: 2, fps: 1.6 }, // timing comes from POINT_INTRO and POINT_HOLD below
-  sculpt: { frames: 6, intro: 0, fps: 3 },
+  sculpt: { frames: 6, intro: 0, fps: 4.5 },
 } as const;
 /*
  * Pointing is a held pose rather than a loop: the arm comes up quickly, then she holds it and slowly turns
@@ -24,7 +24,7 @@ const POINT_HOLD: [number, number][] = [[2, 2200], [3, 1600]];
 const SLOW_FADE_MS = 420;
 type Pose = keyof typeof POSES;
 type Zone = "story" | "works" | "toys" | "about" | "contact";
-const ZONE_POSE: Partial<Record<Zone, Pose>> = { works: "point", toys: "sculpt", contact: "wave" };
+const ZONE_POSE: Partial<Record<Zone, Pose>> = { works: "point", toys: "sculpt", about: "point", contact: "wave" };
 
 const LINES: Record<"en" | "ar", Record<Zone, string>> = {
   en: { story: "Scroll with me, I'll show you the studio.", works: "Drag the photos. They move.", toys: "My first digital ones.", about: "That's me, life size.", contact: "Write to me. I answer every message." },
@@ -134,7 +134,7 @@ export default function SpriteWalker() {
       if (dirty) {
         dirty = false; zone = zoneNow(); restedAt = now; el.classList.add("resting");
         // She points with her right hand, towards the left of the screen; on the left half she turns to point inward.
-        el.classList.toggle("flipped", zone === "works" && x + el.offsetWidth / 2 < innerWidth / 2);
+        el.classList.toggle("flipped", (zone === "works" || zone === "about") && x + el.offsetWidth / 2 < innerWidth / 2);
       }
       const name = zone ? ZONE_POSE[zone] : undefined, set = name ? pose(name) : null;
       if (name && set?.every((im) => im.complete && im.naturalWidth)) {
