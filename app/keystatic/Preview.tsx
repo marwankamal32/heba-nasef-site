@@ -26,6 +26,23 @@ export default function Preview() {
       return res;
     };
   }, []);
+  // Heba always works on the live version, so the branch controls (a developer tool) are hidden:
+  // the branch picker with its menu at the top of the sidebar, and the "Current branch" box on the home page.
+  useEffect(() => {
+    const hide = () => {
+      const picker = document.querySelector<HTMLElement>('input[aria-label="Current branch"]');
+      let box = picker?.parentElement ?? null;
+      while (box && box.querySelectorAll("button").length < 2) box = box.parentElement;
+      if (box && box.style.display !== "none") box.style.display = "none";
+      document.querySelectorAll<HTMLElement>("section").forEach((sec) => {
+        if (/^current branch$/i.test(sec.querySelector("h2")?.textContent?.trim() ?? "") && sec.style.display !== "none") sec.style.display = "none";
+      });
+    };
+    hide();
+    const watch = new MutationObserver(hide);
+    watch.observe(document.body, { childList: true, subtree: true });
+    return () => watch.disconnect();
+  }, []);
   // The dashboard removes a list item (a photo, a project in the order) on the first tap of its bin icon.
   // Catch that tap first and ask, then let it through only if she says yes.
   useEffect(() => {
