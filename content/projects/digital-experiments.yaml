@@ -1,0 +1,16 @@
+{
+  "title": "Digital sculpting experiments",
+  "titleAr": "تجارب في النحت الرقمي",
+  "hidden": false,
+  "kind": "toys",
+  "material": {
+    "ar": "Nomad Sculpt",
+    "en": "Nomad Sculpt"
+  },
+  "text": {
+    "ar": "تجارب أولى في النحت الرقمي لشخصيات صغيرة، أتعلم بها الأداة وأنقل إحساس الكتلة من الطين إلى الشاشة.",
+    "en": "First experiments in digital sculpting: small characters made while learning the tool, carrying the feel of clay over to the screen."
+  },
+  "compareKind": "stages",
+  "images": []
+}

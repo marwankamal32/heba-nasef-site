@@ -1,0 +1,25 @@
+{
+  "title": "Abstract bird study",
+  "titleAr": "دراسة لطائر تجريدي",
+  "hidden": false,
+  "kind": "works",
+  "material": {
+    "ar": "بلاستوسين على هيكل معدني",
+    "en": "Plastocine on a metal frame"
+  },
+  "text": {
+    "ar": "دراسة سريعة للبحث في التوازنات الخطية والكتلية لجسم الطائر. تركز على ملمس الريش والأجنحة المرفوعة بطريقة تجمع بين الواقعية والتجريد.",
+    "en": "A quick sculptural sketch exploring the linear and mass balance of a bird. It focuses on the texture of feathers and raised wings, between realism and abstraction."
+  },
+  "compareKind": "stages",
+  "images": [
+    {
+      "image": "/content/projects/abstract-bird-study/bird.webp",
+      "caption": {
+        "ar": "العمل النهائي",
+        "en": "Final work"
+      },
+      "role": "normal"
+    }
+  ]
+}

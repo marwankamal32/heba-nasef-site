@@ -1,0 +1,33 @@
+{
+  "title": "Moulds and casting",
+  "titleAr": "القوالب والصب",
+  "hidden": false,
+  "kind": "works",
+  "material": {
+    "ar": "الجبس، البوليستر، ألياف الفايبرجلاس",
+    "en": "Plaster, polyester resin, fiberglass"
+  },
+  "text": {
+    "ar": "توثيق لمراحل استنساخ وتحويل الأعمال النحتية الأصلية من خامة الطين إلى خامات أكثر صلابة واستدامة عبر صياغة القوالب المتعددة الأجزاء.",
+    "en": "A record of replicating original works, moving them from clay to harder, longer-lasting materials through multi-part moulds."
+  },
+  "compareKind": "stages",
+  "images": [
+    {
+      "image": "/content/projects/moulds-and-casting/mould.webp",
+      "caption": {
+        "ar": "قالب جبسي",
+        "en": "Plaster mould"
+      },
+      "role": "normal"
+    },
+    {
+      "image": "/content/projects/moulds-and-casting/mould2.webp",
+      "caption": {
+        "ar": "أجزاء القالب",
+        "en": "Mould parts"
+      },
+      "role": "normal"
+    }
+  ]
+}

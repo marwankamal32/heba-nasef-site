@@ -1,0 +1,41 @@
+{
+  "title": "Two intertwined fish",
+  "titleAr": "سمكتان متداخلتان",
+  "hidden": false,
+  "kind": "works",
+  "material": {
+    "ar": "بوليستر ببتينة نحاسية وخضراء",
+    "en": "Polyester with copper and green patina"
+  },
+  "text": {
+    "ar": "دراسة نحتية تجريدية لفكرة التداخل والانسيابية، من خلال مجسم لسمكتين متداخلتين دون التقيد بتفاصيل أو أنواع معينة في الطبيعة، بهدف التركيز على الحركة العضوية والتوازن البصري.\n\nمر العمل برحلة كاملة: الاسكتش، ثم البناء بالطين، ثم القالب الجبسي والصب بالبوليستر، وأخيرًا التبتين.",
+    "en": "An abstract study of intertwining and flow: two fish merged into one form, free of any specific species or natural detail, focused on organic movement and visual balance.\n\nThe work went through the full journey: the sketch, building in clay, a plaster mould and polyester cast, and finally the patina."
+  },
+  "compareKind": "stages",
+  "images": [
+    {
+      "image": "/content/projects/two-intertwined-fish/fish.webp",
+      "caption": {
+        "ar": "العمل النهائي",
+        "en": "Final work"
+      },
+      "role": "after"
+    },
+    {
+      "image": "/content/projects/two-intertwined-fish/fishclay.webp",
+      "caption": {
+        "ar": "مرحلة الطين",
+        "en": "Clay stage"
+      },
+      "role": "before"
+    },
+    {
+      "image": "/content/projects/two-intertwined-fish/fish-sketch.webp",
+      "caption": {
+        "ar": "الاسكتش الأولي",
+        "en": "First sketch"
+      },
+      "role": "sketch"
+    }
+  ]
+}

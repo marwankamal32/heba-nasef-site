@@ -1,0 +1,41 @@
+{
+  "title": "Anatomical and portrait studies",
+  "titleAr": "دراسات تشريحية وبورتريه",
+  "hidden": false,
+  "kind": "works",
+  "material": {
+    "ar": "طين أسواني",
+    "en": "Aswan clay"
+  },
+  "text": {
+    "ar": "مجموعة من الدراسات الأكاديمية الميدانية الموجهة لفهم وبناء النسبة والتناسب للجسد البشري وملامح الوجه.",
+    "en": "A group of hands-on academic studies aimed at understanding and building the proportions of the human body and the features of the face."
+  },
+  "compareKind": "stages",
+  "images": [
+    {
+      "image": "/content/projects/anatomical-and-portrait-studies/relief.webp",
+      "caption": {
+        "ar": "بورتريه بارز",
+        "en": "Portrait relief"
+      },
+      "role": "normal"
+    },
+    {
+      "image": "/content/projects/anatomical-and-portrait-studies/figure.webp",
+      "caption": {
+        "ar": "دراسة جسد كامل",
+        "en": "Full figure study"
+      },
+      "role": "normal"
+    },
+    {
+      "image": "/content/projects/anatomical-and-portrait-studies/head.webp",
+      "caption": {
+        "ar": "رأس أثناء العمل",
+        "en": "Head in progress"
+      },
+      "role": "normal"
+    }
+  ]
+}

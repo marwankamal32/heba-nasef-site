@@ -1,0 +1,41 @@
+{
+  "title": "Seahorse",
+  "titleAr": "منحوتة فرس البحر",
+  "hidden": false,
+  "kind": "works",
+  "material": {
+    "ar": "خشب طبيعي مصقول",
+    "en": "Polished natural wood"
+  },
+  "text": {
+    "ar": "تجربة نحت مباشر على الخشب لإنتاج مجسم فرس البحر بتفاصيل متموجة وانسيابية. يستعرض المشروع مراحل الحفر والنحت الميكانيكي واليدوي خطوة بخطوة، من الكتلة الخشبية المصمتة حتى المنتج النهائي المصقول والمثبت على قاعدة خشبية دائرية معتمة.",
+    "en": "Direct carving in wood, producing a seahorse with wavy, flowing details. The project shows machine and hand carving step by step, from the solid block to the polished piece on a round dark wood base."
+  },
+  "compareKind": "stages",
+  "images": [
+    {
+      "image": "/content/projects/seahorse/horse.webp",
+      "caption": {
+        "ar": "العمل النهائي",
+        "en": "Final work"
+      },
+      "role": "after"
+    },
+    {
+      "image": "/content/projects/seahorse/block.webp",
+      "caption": {
+        "ar": "الكتلة أثناء النحت",
+        "en": "The block in progress"
+      },
+      "role": "before"
+    },
+    {
+      "image": "/content/projects/seahorse/horsesteps.webp",
+      "caption": {
+        "ar": "خطوات النحت",
+        "en": "Carving steps"
+      },
+      "role": "normal"
+    }
+  ]
+}

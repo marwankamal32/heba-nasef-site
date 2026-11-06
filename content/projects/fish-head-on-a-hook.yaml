@@ -1,0 +1,49 @@
+{
+  "title": "A fish head on a hook",
+  "titleAr": "رأس سمكة معلقة بسنارة",
+  "hidden": false,
+  "kind": "works",
+  "material": {
+    "ar": "خردة حديد، أجزاء ميكانيكية، أسياخ حديدية",
+    "en": "Scrap iron, machine parts, iron rods"
+  },
+  "text": {
+    "ar": "تجربة نحتية تعتمد على تقنية التجميع لتطويع القطع المعدنية الصلبة والمستهلكة وتحويلها إلى مجسم فني يعبر عن رأس سمكة معلقة بسنارة صيد.\n\nتعتمد الفكرة على إعادة الاستخدام للتروس والسلاسل والأجزاء الميكانيكية، مع دمج خفيف لأسياخ الحديد التشكيلية لإعطاء الهيكل التوازن والانسيابية.",
+    "en": "A sculptural experiment using assemblage, shaping hard, worn metal parts into a fish head hanging from a fishing hook.\n\nIt upcycles gears, chains and machine parts, with a light use of forming rods to give the structure balance and flow."
+  },
+  "compareKind": "stages",
+  "images": [
+    {
+      "image": "/content/projects/fish-head-on-a-hook/scrap.webp",
+      "caption": {
+        "ar": "العمل النهائي",
+        "en": "Final work"
+      },
+      "role": "normal"
+    },
+    {
+      "image": "/content/projects/fish-head-on-a-hook/weld.webp",
+      "caption": {
+        "ar": "أثناء اللحام",
+        "en": "Welding"
+      },
+      "role": "normal"
+    },
+    {
+      "image": "/content/projects/fish-head-on-a-hook/hook.webp",
+      "caption": {
+        "ar": "الرسم الأولي",
+        "en": "First drawing"
+      },
+      "role": "normal"
+    },
+    {
+      "image": "/content/projects/fish-head-on-a-hook/scrapshop.webp",
+      "caption": {
+        "ar": "في الورشة",
+        "en": "In the workshop"
+      },
+      "role": "normal"
+    }
+  ]
+}

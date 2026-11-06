@@ -1,0 +1,6 @@
+node_modules
+.next
+public/content/**/*.opt.webp
+.env*.local
+.vercel
+*.tsbuildinfo

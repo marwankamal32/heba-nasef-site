@@ -1,0 +1,15 @@
+{
+  "photo": "/content/about/heba.webp",
+  "text": {
+    "ar": "فنانة تشكيلية ونحاتة متخصصة في التشكيل المجرد. حاصلة على بكالوريوس الفنون الجميلة من جامعة الإسكندرية، قسم النحت، دفعة ٢٠٢٦.\n\nلديها خبرة واسعة في معالجة مختلف الخامات النحتية: من التشكيل المباشر بالطين والخشب، إلى إعادة تدوير الخردة المعدنية، والقوالب والصب التقني.",
+    "en": "A visual artist and sculptor specialising in abstract form. She holds a Bachelor of Fine Arts from Alexandria University, Sculpture Department, class of 2026.\n\nShe has wide experience with sculptural materials: direct work in clay and wood, recycling scrap metal, and technical mould making and casting."
+  },
+  "materials": {
+    "ar": "طين أسواني · خشب طبيعي · خردة حديد · جبس · بوليستر · فايبرجلاس · بلاستوسين",
+    "en": "Aswan clay · natural wood · scrap iron · plaster · polyester · fiberglass · plastocine"
+  },
+  "techniques": {
+    "ar": "التشكيل المباشر · النحت المباشر · التجميع · عمل القوالب · الصب · التبتين",
+    "en": "Direct modelling · direct carving · assemblage · mould making · casting · patina"
+  }
+}

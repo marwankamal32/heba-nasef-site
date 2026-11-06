@@ -1,0 +1,33 @@
+{
+  "title": "Al-Ghanima",
+  "titleAr": "الغنيمة",
+  "hidden": false,
+  "kind": "works",
+  "material": {
+    "ar": "طين أسواني",
+    "en": "Aswan clay"
+  },
+  "text": {
+    "ar": "مستوحى من صورة فوتوغرافية وثائقية لصياد يحمل صيده الثمين على رأسه وكتفيه بوقار وفخر. عولجت الفكرة بالتبسيط والتحوير المعماري للكتلة، فتتحول حركة السمكة إلى قوس يحيط برأس الصياد كأنه تاج طبيعي.\n\nمع اهتمام بملامس السطح وطيات الرداء لإبراز الشموخ والهدوء في وقفة الصياد.",
+    "en": "Inspired by a documentary photograph of a fisherman carrying his prized catch with dignity and pride. Through simplification and an architectural reworking of the mass, the fish becomes an arch around his head, like a natural crown.\n\nCareful attention to surface texture and the folds of the robe brings out the pride and calm in his stance."
+  },
+  "compareKind": "inspiration",
+  "images": [
+    {
+      "image": "/content/projects/al-ghanima/ghanima.webp",
+      "caption": {
+        "ar": "العمل النهائي",
+        "en": "Final work"
+      },
+      "role": "after"
+    },
+    {
+      "image": "/content/projects/al-ghanima/fisherman.webp",
+      "caption": {
+        "ar": "الصورة التي استُلهم منها العمل",
+        "en": "The photograph that inspired the work"
+      },
+      "role": "before"
+    }
+  ]
+}
