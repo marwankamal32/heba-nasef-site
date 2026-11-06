@@ -12,9 +12,16 @@ const SPEAK_AFTER_MS = 1200; // she speaks once the visitor has stopped for a mo
  */
 const POSES = {
   wave: { frames: 6, intro: 2, fps: 5 },
-  point: { frames: 5, intro: 2, fps: 1.6 },
+  point: { frames: 5, intro: 2, fps: 1.6 }, // timing comes from POINT_INTRO and POINT_HOLD below
   sculpt: { frames: 6, intro: 0, fps: 3 },
 } as const;
+/*
+ * Pointing is a held pose rather than a loop: the arm comes up quickly, then she holds it and slowly turns
+ * her head between the artwork and the visitor. Frames are 0-based, with how long each one stays.
+ */
+const POINT_INTRO: [number, number][] = [[1, 90]]; // straight from walking to the half-raised arm, then up
+const POINT_HOLD: [number, number][] = [[2, 2200], [3, 1600]];
+const SLOW_FADE_MS = 420;
 type Pose = keyof typeof POSES;
 type Zone = "story" | "works" | "toys" | "about" | "contact";
 const ZONE_POSE: Partial<Record<Zone, Pose>> = { works: "point", toys: "sculpt", contact: "wave" };
@@ -52,12 +59,13 @@ export default function SpriteWalker() {
      * instead of jumping, and never turns see-through halfway.
      */
     let fadeTimer = 0;
-    const show = (im: HTMLImageElement, fade = false) => {
+    const show = (im: HTMLImageElement, fade = false, fadeMs = 240) => {
       if (im === shown) return;
       clearTimeout(fadeTimer);
       body.querySelectorAll("img.prev").forEach((x) => x.classList.remove("prev"));
       shown.classList.remove("on", "fade");
-      if (fade) { shown.classList.add("prev"); const old = shown; fadeTimer = window.setTimeout(() => old.classList.remove("prev"), 260); }
+      if (fade) { shown.classList.add("prev"); const old = shown; fadeTimer = window.setTimeout(() => old.classList.remove("prev"), fadeMs + 30); }
+      im.style.animationDuration = `${fadeMs}ms`;
       im.classList.toggle("fade", fade); im.classList.add("on"); shown = im;
     };
     // Load the poses shortly after the page settles, so they are ready the first time she stops.
@@ -76,6 +84,11 @@ export default function SpriteWalker() {
 
     // Which frame of a pose to show, given how long she has been standing still.
     const frameAt = (name: Pose, ms: number) => {
+      if (name === "point") {
+        for (const [f, d] of POINT_INTRO) { if (ms < d) return f; ms -= d; }
+        const cycle = POINT_HOLD.reduce((t, [, d]) => t + d, 0); ms %= cycle;
+        for (const [f, d] of POINT_HOLD) { if (ms < d) return f; ms -= d; }
+      }
       const { frames, intro, fps } = POSES[name], n = Math.floor((ms / 1000) * fps);
       if (n < intro) return n;
       const loop = frames - intro; if (loop <= 1) return frames - 1;
@@ -124,7 +137,12 @@ export default function SpriteWalker() {
         el.classList.toggle("flipped", zone === "works" && x + el.offsetWidth / 2 < innerWidth / 2);
       }
       const name = zone ? ZONE_POSE[zone] : undefined, set = name ? pose(name) : null;
-      if (name && set?.every((im) => im.complete && im.naturalWidth)) show(set[frameAt(name, now - restedAt)], true);
+      if (name && set?.every((im) => im.complete && im.naturalWidth)) {
+        const f = frameAt(name, now - restedAt);
+        // The arm snaps up quickly; the head turns of the held point fade slowly, so they read as a glance.
+        const t = now - restedAt;
+        show(set[f], true, name !== "point" ? 240 : t < 400 ? 80 : SLOW_FADE_MS);
+      }
       else show(first, true);
       if (zone && !spoken.has(zone) && now > quietUntil && now - lastMove > SPEAK_AFTER_MS) { spoken.add(zone); say(LINES[lang()][zone]); quietUntil = now + 2600; }
     };
