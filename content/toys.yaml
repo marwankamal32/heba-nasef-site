@@ -1,0 +1,54 @@
+{
+  "figures": [
+    {
+      "name": {
+        "ar": "أرنب",
+        "en": "Rabbit"
+      },
+      "glow": "#d9892e",
+      "angles": [
+        {
+          "image": "/img/toys/rabbit-side.webp",
+          "mirror": true
+        },
+        {
+          "image": "/img/toys/rabbit-q.webp",
+          "mirror": true
+        },
+        {
+          "image": "/img/toys/rabbit-front.webp",
+          "mirror": false
+        },
+        {
+          "image": "/img/toys/rabbit-q.webp",
+          "mirror": false
+        },
+        {
+          "image": "/img/toys/rabbit-side.webp",
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": {
+        "ar": "الأزرق",
+        "en": "Blue"
+      },
+      "glow": "#3fc2c9",
+      "angles": [
+        {
+          "image": "/img/toys/blue-q.webp",
+          "mirror": false
+        },
+        {
+          "image": "/img/toys/blue-front.webp",
+          "mirror": false
+        },
+        {
+          "image": "/img/toys/blue-q.webp",
+          "mirror": true
+        }
+      ]
+    }
+  ]
+}

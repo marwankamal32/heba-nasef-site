@@ -1,6 +1,8 @@
 node_modules
 .next
 public/content/**/*.opt.webp
+public/img/toys/*.opt.webp
+public/video/*.opt.webp
 .env*.local
 .vercel
 *.tsbuildinfo

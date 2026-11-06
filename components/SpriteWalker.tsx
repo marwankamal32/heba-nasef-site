@@ -118,7 +118,10 @@ export default function SpriteWalker() {
       const range = innerWidth - el.offsetWidth, target = rtl ? range * (1 - progress) : range * progress;
       x = x === null ? target : x + (target - x) * 0.14;
       el.style.setProperty("--x", `${Math.round(x)}px`);
-      el.classList.toggle("say-left", x > innerWidth / 2);
+      // The bubble opens towards the side with more room, and narrows to fit, so it never runs off a phone screen.
+      const w = el.offsetWidth, roomRight = innerWidth - (x + w * .62) - 8, roomLeft = x + w * .38 - 8;
+      el.classList.toggle("say-left", roomLeft > roomRight);
+      bubble.style.maxWidth = `${Math.round(Math.max(130, Math.min(240, Math.max(roomLeft, roomRight))))}px`;
 
       const moving = now - lastMove < 320 || Math.abs(target - x) > 2;
       if (moving) {

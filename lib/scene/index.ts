@@ -21,8 +21,14 @@ export async function createStage(canvas: HTMLCanvasElement, getProgress: () => 
 
   const pieces: Partial<Record<Piece, Sculpture>> = {};
   const add = (n: Piece) => loadPiece(n, STAGE_TOP).then((s) => { pieces[n] = s; scene.add(s.group); });
-  await add("fish"); // The fish opens the page. The heavier models load behind it.
-  (["horse", "ghan", "scrap"] as Piece[]).forEach((n) => add(n).catch((e) => console.error(e)));
+  await add("fish"); // The fish opens the page.
+  /*
+   * The other works download only as the visitor scrolls towards them, one step ahead, so a phone that never
+   * reaches the end of the story never downloads the heavy models. Each starts while the one before is on stage.
+   */
+  const LOAD_AT: [Piece, number][] = [["horse", .3], ["ghan", .55], ["scrap", .7]];
+  const asked = new Set<Piece>();
+  const fetchAhead = (p: number) => { for (const [n, at] of LOAD_AT) if (p >= at && !asked.has(n)) { asked.add(n); add(n).catch((e) => console.error(e)); } };
 
   let visible = true; const io = new IntersectionObserver((e) => { visible = e[0].isIntersecting; }); io.observe(canvas);
   const pos = new THREE.Vector3(), look = new THREE.Vector3(); let smooth = 0, last = performance.now() / 1000, raf = 0;
@@ -35,7 +41,7 @@ export async function createStage(canvas: HTMLCanvasElement, getProgress: () => 
 
   const frame = (ms: number) => {
     raf = requestAnimationFrame(frame); const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
-    smooth += (getProgress() - smooth) * (reduce ? 1 : Math.min(1, dt * 4)); if (!visible) return; const p = smooth, side = getSide(), hold = isHold(p);
+    smooth += (getProgress() - smooth) * (reduce ? 1 : Math.min(1, dt * 4)); fetchAhead(getProgress()); if (!visible) return; const p = smooth, side = getSide(), hold = isHold(p);
     let i = 0; while (i < CAMERA.length - 2 && p > CAMERA[i + 1][0]) i++;
     const a = CAMERA[i], b = CAMERA[i + 1], k = ss(a[0], b[0], p);
     for (let d = 0; d < 3; d++) { pos.setComponent(d, a[1 + d] + (b[1 + d] - a[1 + d]) * k); look.setComponent(d, a[4 + d] + (b[4 + d] - a[4 + d]) * k); }

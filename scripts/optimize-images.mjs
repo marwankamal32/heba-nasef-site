@@ -4,9 +4,11 @@
  */
 import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const ROOT = new URL("../public/content/", import.meta.url).pathname;
+// Every folder the dashboard uploads into. fileURLToPath keeps the paths right on Windows too.
+const ROOTS = ["../public/content/", "../public/img/toys/", "../public/video/"].map((p) => fileURLToPath(new URL(p, import.meta.url)));
 const MAX = 1800;
 let done = 0;
 async function walk(dir) {
@@ -21,5 +23,5 @@ async function walk(dir) {
     done++;
   }
 }
-await walk(ROOT);
+for (const root of ROOTS) await walk(root);
 console.log(`optimize-images: ${done} new`);

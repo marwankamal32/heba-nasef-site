@@ -11,7 +11,7 @@ export default function Sections({ lang, content }: { lang: Lang; content: SiteC
     <>
       <section id="works" className="room"><div className="wrap">
         <h2 className="room-title">{t.worksTitle}</h2>
-        {content.projects.map((p, i) => p.kind === "toys" ? <DigitalShelf key={p.title} p={p} lang={lang} /> : <ProjectWall key={p.title} p={p} index={i} lang={lang} onOpen={(pr, n) => setBox({ p: pr, i: n })} />)}
+        {content.projects.map((p, i) => p.kind === "toys" ? <DigitalShelf key={p.title} p={p} lang={lang} figures={content.figures} /> : <ProjectWall key={p.title} p={p} index={i} lang={lang} onOpen={(pr, n) => setBox({ p: pr, i: n })} />)}
       </div></section>
       <section id="about" className="room"><div className="wrap about">
         {content.about.photo && <img loading="lazy" src={content.about.photo} alt={t.about.alt} />}
@@ -22,8 +22,25 @@ export default function Sections({ lang, content }: { lang: Lang; content: SiteC
             <div><dt>{t.about.materialsT}</dt><dd>{content.about.materials}</dd></div>
             <div><dt>{t.about.techT}</dt><dd>{content.about.techniques}</dd></div>
           </dl>
+          {content.about.cv && <a className="cv" href={content.about.cv} download target="_blank" rel="noreferrer">{t.about.cv} ↓</a>}
         </div>
       </div></section>
+      {content.exhibitions.length > 0 && (
+        <section id="exhibitions" className="room"><div className="wrap">
+          <h2 className="room-title">{t.shows.title}</h2>
+          <ol className="shows">
+            {content.exhibitions.map((e) => (
+              <li key={e.title + e.year}>
+                <span className="year" dir="ltr">{e.year}</span>
+                <div>
+                  <h3>{e.link ? <a href={e.link} target="_blank" rel="noreferrer">{e.title}</a> : e.title}</h3>
+                  <p>{[t.shows.kinds[e.kind], e.place].filter(Boolean).join(" · ")}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div></section>
+      )}
       <section id="contact" className="room"><div className="wrap">
         <h2 className="contact-title">{content.contact.title}</h2>
         <p>{content.contact.text}</p>

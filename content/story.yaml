@@ -1,0 +1,116 @@
+{
+  "scenes": [
+    {
+      "kicker": {
+        "ar": "هبة ناصف سلطان · نحاتة",
+        "en": "Heba Nasef Sultan · Sculptor"
+      },
+      "lines": {
+        "ar": "من الطين.",
+        "en": "From clay."
+      },
+      "text": {
+        "ar": "كتلة واحدة، وأربع مراحل، وخامات كتير. انزل وشوف.",
+        "en": "One mass, four stages, many materials. Scroll to see it take shape."
+      }
+    },
+    {
+      "kicker": {
+        "ar": "المرحلة ١ من ٤",
+        "en": "Stage 1 of 4"
+      },
+      "lines": {
+        "ar": "الفكرة\nوالاسكتش",
+        "en": "The idea\nand sketch"
+      },
+      "text": {
+        "ar": "دراسة خطية أولية بالقلم الرصاص لاستكشاف الكتلة والتفرغات والحركة.",
+        "en": "A first line study in pencil, exploring mass, voids and movement."
+      }
+    },
+    {
+      "kicker": {
+        "ar": "المرحلة ٢ من ٤",
+        "en": "Stage 2 of 4"
+      },
+      "lines": {
+        "ar": "البناء\nوالتشكيل",
+        "en": "Building\nand forming"
+      },
+      "text": {
+        "ar": "تجسيد الفكرة ثلاثية الأبعاد باستخدام خامة الطين.",
+        "en": "The idea becomes three-dimensional in clay."
+      }
+    },
+    {
+      "kicker": {
+        "ar": "المرحلة ٣ من ٤",
+        "en": "Stage 3 of 4"
+      },
+      "lines": {
+        "ar": "الصب\nوالاستنساخ",
+        "en": "Casting\nand replication"
+      },
+      "text": {
+        "ar": "قالب جبسي للعمل، ثم صبه بخامة البوليستر لإعطاء الصلابة والدقة المطلوبين.",
+        "en": "A plaster mould of the work, then a polyester cast for strength and precision."
+      }
+    },
+    {
+      "kicker": {
+        "ar": "المرحلة ٤ من ٤",
+        "en": "Stage 4 of 4"
+      },
+      "lines": {
+        "ar": "الإنهاء\nوالتبتين",
+        "en": "Finishing\nand patina"
+      },
+      "text": {
+        "ar": "ببتينة نحاسية وخضراء معتّقة تبرز تفاصيل التشكيل والبروزات وعمق التجاويف.",
+        "en": "An aged copper and green patina brings out the forms, the ridges and the depth of the hollows."
+      }
+    },
+    {
+      "kicker": {
+        "ar": "خشب طبيعي مصقول",
+        "en": "Polished natural wood"
+      },
+      "lines": {
+        "ar": "فرس\nالبحر",
+        "en": "The\nseahorse"
+      },
+      "text": {
+        "ar": "نحت مباشر على الخشب، من الكتلة المصمتة حتى المنتج النهائي المصقول.",
+        "en": "Direct carving in wood, from the solid block to the polished final piece."
+      }
+    },
+    {
+      "kicker": {
+        "ar": "طين أسواني",
+        "en": "Aswan clay"
+      },
+      "lines": {
+        "ar": "الغنيمة",
+        "en": "Al-Ghanima"
+      },
+      "text": {
+        "ar": "العلاقة العميقة بين الإنسان والبحر: صياد يحمل صيده الثمين على رأسه وكتفيه بوقار وفخر.",
+        "en": "The deep bond between people and the sea: a fisherman carrying his prized catch on his head and shoulders with dignity and pride."
+      }
+    },
+    {
+      "kicker": {
+        "ar": "خردة حديد وأجزاء ميكانيكية",
+        "en": "Scrap iron and machine parts"
+      },
+      "lines": {
+        "ar": "رأس سمكة\nبسنارة",
+        "en": "A fish head\non a hook"
+      },
+      "text": {
+        "ar": "تروس وسلاسل مستهلكة، أعيد استخدامها في مجسم يعتمد على تقنية التجميع.",
+        "en": "Worn gears and chains, reused in a sculpture built with assemblage."
+      }
+    }
+  ]
+}

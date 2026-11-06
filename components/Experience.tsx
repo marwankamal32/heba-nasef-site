@@ -58,7 +58,8 @@ export default function Experience({ content }: { content: SiteContent }) {
           <div className="stage">
             <canvas ref={canvas} aria-hidden="true" />
             <div className={ready ? "lights on" : "lights"} aria-hidden="true" />
-            {t.scenes.map((s, i) => {
+            {/* The story is edited in the dashboard; it has one caption per stage of the animation. */}
+            {content[lang].story.slice(0, SCENES.length).map((s, i) => {
               const H = (i === 0 ? "h1" : "h2") as "h1";
               return (
                 <div key={i} className={i === 0 ? "cap hero" : "cap"} ref={(el) => { caps.current[i] = el; }}>
@@ -70,11 +71,10 @@ export default function Experience({ content }: { content: SiteContent }) {
             })}
             <div className="cue" ref={cue} aria-hidden="true"><span>{t.scroll}</span><i /></div>
             <div className="drag" ref={hint} aria-hidden="true">{t.drag}</div>
-            <span className="tag">{t.prototype}</span>
           </div>
         </section>
         
-        <FilmSwiper films={t.films} label={t.filmsLabel} prev={t.prev} next={t.next} />
+        {content[lang].films.length > 0 && <FilmSwiper films={content[lang].films} label={t.filmsLabel} prev={t.prev} next={t.next} />}
         <Sections lang={lang} content={content[lang]} />
       </main>
       <SpriteWalker />

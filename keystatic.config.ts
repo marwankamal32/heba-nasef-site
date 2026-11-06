@@ -20,8 +20,8 @@ export default config({
   ui: {
     brand: { name: "Heba Nasef" },
     navigation: {
-      "الموقع · Site": ["projects", "order"],
-      "صفحات · Pages": ["about", "contact"],
+      "المشاريع · Projects": ["projects", "order", "toys"],
+      "أقسام الموقع · Sections": ["story", "films", "about", "exhibitions", "contact"],
     },
   },
   collections: {
@@ -64,8 +64,81 @@ export default config({
         hidden: fields.checkbox({ label: "اخفي المشروع من الموقع · Hide from the site", description: "المشروع بيفضل محفوظ هنا بس مش بيظهر للناس · Stays saved here but visitors won't see it.", defaultValue: false }),
       },
     }),
+    exhibitions: collection({
+      label: "المعارض والجوائز · Exhibitions & awards",
+      slugField: "title",
+      path: "content/exhibitions/*",
+      format: { data: "yaml" },
+      columns: ["titleAr", "year"],
+      schema: {
+        title: fields.slug({ name: { label: "الاسم بالإنجليزي · Name in English" }, slug: { label: "اسم الملف · File name", description: "بيتكتب لوحده، سيبيه · Filled in for you, leave it." } }),
+        titleAr: fields.text({ label: "الاسم بالعربي · Name in Arabic" }),
+        kind: fields.select({ label: "النوع · Type", options: [{ label: "معرض · Exhibition", value: "exhibition" }, { label: "جائزة · Award", value: "award" }, { label: "ورشة · Workshop", value: "workshop" }, { label: "تاني · Other", value: "other" }], defaultValue: "exhibition" }),
+        year: fields.text({ label: "السنة · Year", description: "زي 2026 · e.g. 2026" }),
+        place: both("المكان · Place", { description: "زي: كلية الفنون الجميلة، الإسكندرية · e.g. Faculty of Fine Arts, Alexandria" }),
+        link: fields.url({ label: "لينك، اختياري · Link, optional" }),
+      },
+    }),
   },
   singletons: {
+    story: singleton({
+      label: "القصة في أول الموقع · Opening story",
+      path: "content/story",
+      format: { data: "yaml" },
+      schema: {
+        scenes: fields.array(
+          fields.object({
+            kicker: both("السطر الصغير فوق · Small line on top"),
+            lines: both("العنوان الكبير · Big title", { multiline: true, description: "كل سطر هنا بيظهر سطر لوحده · Each line here shows as its own line." }),
+            text: both("الكلام تحته · Text under it", { multiline: true }),
+          }),
+          {
+            label: "المراحل بالترتيب · The stages in order",
+            description: "دي الكلام اللي بيظهر جنب المنحوتة وهي بتتشكل. عددهم ٨ ومربوطين بالحركة، فعدّلي الكلام بس من غير ما تضيفي أو تمسحي · The text beside the forming sculpture. There are 8, tied to the animation: edit the words, don't add or remove.",
+            itemLabel: (p) => p.fields.lines.fields.ar.value.split("\n").join(" ") || p.fields.lines.fields.en.value.split("\n").join(" ") || "مرحلة · Stage",
+          },
+        ),
+      },
+    }),
+    films: singleton({
+      label: "الفيديوهات · Films",
+      path: "content/films",
+      format: { data: "yaml" },
+      schema: {
+        items: fields.array(
+          fields.object({
+            video: fields.file({ label: "الفيديو · Video", description: "MP4، يُفضل أقل من ٥ ميجا · MP4, ideally under 5 MB.", directory: "public/video", publicPath: "/video/", validation: { isRequired: true } }),
+            poster: fields.image({ label: "صورة قبل ما الفيديو يشتغل · Cover image", directory: "public/video", publicPath: "/video/" }),
+            kicker: both("السطر الصغير · Small line"),
+            title: both("العنوان · Title"),
+            text: both("الوصف · Description", { multiline: true }),
+            note: both("ملحوظة صغيرة تحت · Small note under it"),
+          }),
+          { label: "الفيديوهات بالترتيب · Films in order", description: "بتظهر بعد القصة وتتقلب بالسحب · Shown after the story, swiped one by one.", itemLabel: (p) => p.fields.title.fields.ar.value || p.fields.title.fields.en.value || "فيديو · Film" },
+        ),
+      },
+    }),
+    toys: singleton({
+      label: "الشخصيات الرقمية · Digital figures",
+      path: "content/toys",
+      format: { data: "yaml" },
+      schema: {
+        figures: fields.array(
+          fields.object({
+            name: both("الاسم · Name"),
+            glow: fields.text({ label: "لون الإضاءة ورا الشخصية · Glow colour", description: "كود لون زي #d9892e · A colour code like #d9892e.", defaultValue: "#d9892e" }),
+            angles: fields.array(
+              fields.object({
+                image: fields.image({ label: "الصورة · Image", description: "صورة بخلفية شفافة PNG · A PNG with a transparent background.", directory: "public/img/toys", publicPath: "/img/toys/", validation: { isRequired: true } }),
+                mirror: fields.checkbox({ label: "اعكسها يمين وشمال · Mirror it", description: "علشان تستخدمي نفس الصورة للناحية التانية · Reuse the same picture for the other side.", defaultValue: false }),
+              }),
+              { label: "الزوايا من الشمال لليمين · Angles, turning left to right", description: "السحب بيقلب بينهم بالترتيب ده · Dragging steps through them in this order.", itemLabel: (p) => `${p.fields.image.value?.filename ?? "صورة"}${p.fields.mirror.value ? " ↔" : ""}` },
+            ),
+          }),
+          { label: "الشخصيات · Figures", description: "بتظهر في مشروع شكل عرضه «رف الشخصيات الرقمية» · Shown in the project whose layout is the toys shelf.", itemLabel: (p) => p.fields.name.fields.ar.value || p.fields.name.fields.en.value || "شخصية · Figure" },
+        ),
+      },
+    }),
     order: singleton({
       label: "ترتيب المشاريع · Projects order",
       path: "content/order",
@@ -87,6 +160,7 @@ export default config({
         text: both("النبذة · Bio", { multiline: true, description: "الكلام عنك في قسم «عنها». سيبي سطر فاضي بين كل فقرة · Your bio in the About section. Empty line between paragraphs." }),
         materials: both("الخامات · Materials", { description: "سطر واحد بالخامات اللي بتشتغلي بيها · One line listing your materials." }),
         techniques: both("التقنيات · Techniques", { description: "سطر واحد بالتقنيات · One line listing your techniques." }),
+        cv: fields.file({ label: "السيرة الذاتية PDF · CV as a PDF", description: "لو رفعتيها بيظهر زرار «تحميل السيرة الذاتية» في قسم «عنها» · When added, a Download CV button appears in About.", directory: "public/content/about", publicPath: "/content/about/" }),
       },
     }),
     contact: singleton({

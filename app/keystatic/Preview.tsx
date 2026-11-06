@@ -121,6 +121,7 @@ const HELP_AR: [string, string][] = [
   ["الصور", "في «الصور» دوسي Add وارفعي الصورة. الموقع بيصغرها لوحده. لو عايزة إطار تسحبي فيه بين صورتين، خلي واحدة «قبل» والتانية «بعد»."],
   ["الترتيب", "ادخلي «ترتيب المشاريع» واسحبي المشاريع لفوق ولتحت، وبعدين Save."],
   ["إخفاء أو حذف", "عشان تخفي مشروع من غير ما يتمسح: علّمي على «اخفي المشروع» تحت. والحذف من أيقونة السلة 🗑 فوق جنب Save."],
+  ["باقي الأقسام", "من القايمة اللي على الشمال: «القصة في أول الموقع» و«الفيديوهات» و«الشخصيات الرقمية» و«المعارض والجوائز». وملف السيرة الذاتية بيترفع من «عنها»."],
   ["الأيقونات اللي فوق جنب Save", "من الشمال لليمين: ↺ ترجّع آخر نسخة محفوظة، 🗑 حذف، نسخ المشروع، لصق، عمل نسخة تانية منه. غالبًا مش هتحتاجيهم."],
   ["تشوفي النتيجة", "دوسي «معاينة الموقع» تحت. على الموقع الأونلاين التعديل بيظهر بعد حوالي دقيقة."],
 ];
@@ -130,6 +131,7 @@ const HELP_EN: [string, string][] = [
   ["Photos", "Under Photos press Add and upload. The site resizes them for you. For a frame you drag between two photos, set one to Before and the other to After."],
   ["Order", "Open Projects order, drag projects up and down, then Save."],
   ["Hide or delete", "To hide a project without deleting it, tick Hide at the bottom. Delete is the bin icon 🗑 next to Save."],
+  ["Other sections", "From the menu on the left: Opening story, Films, Digital figures and Exhibitions & awards. Your CV is uploaded under About."],
   ["Icons next to Save", "Left to right: ↺ undo back to the last save, 🗑 delete, copy, paste, duplicate the project. You will rarely need them."],
   ["See the result", "Press Preview at the bottom. On the live site a change shows up after about a minute."],
 ];

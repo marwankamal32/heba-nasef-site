@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "video": "/video/fish-turntable.mp4",
+      "poster": "/video/fish-poster.jpg",
+      "kicker": {
+        "ar": "لفة كاملة",
+        "en": "Full turn"
+      },
+      "title": {
+        "ar": "سمكتان متداخلتان",
+        "en": "Two intertwined fish"
+      },
+      "text": {
+        "ar": "دراسة نحتية تجريدية لفكرة التداخل والانسيابية، تركز على الحركة العضوية والتوازن البصري.",
+        "en": "An abstract study of intertwining and flow, focused on organic movement and visual balance."
+      },
+      "note": {
+        "ar": "مجسم مولد من صور العمل",
+        "en": "3D model generated from photos of the work"
+      }
+    },
+    {
+      "video": "/video/scrap-turntable.mp4",
+      "poster": "/video/scrap-poster.jpg",
+      "kicker": {
+        "ar": "لفة كاملة",
+        "en": "Full turn"
+      },
+      "title": {
+        "ar": "رأس سمكة معلقة بسنارة",
+        "en": "A fish head on a hook"
+      },
+      "text": {
+        "ar": "تروس وسلاسل وأجزاء ميكانيكية مستهلكة، أعيد استخدامها في مجسم يعتمد على تقنية التجميع.",
+        "en": "Worn gears, chains and machine parts, reused in a sculpture built with assemblage."
+      },
+      "note": {
+        "ar": "مجسم مولد من صور العمل",
+        "en": "3D model generated from photos of the work"
+      }
+    }
+  ]
+}

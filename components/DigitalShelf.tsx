@@ -1,22 +1,19 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Lang, Project } from "@/lib/i18n";
+import type { Figure } from "@/lib/content";
 import { sound } from "@/lib/sound";
 
-/* Each figure is a flipbook of real renders. Dragging sideways steps through the angles, like turning a toy in your hand. */
-type Frame = { src: string; flip?: boolean };
-const FIGURES: { id: string; glow: string; name: Record<Lang, string>; frames: Frame[] }[] = [
-  { id: "rabbit", glow: "#d9892e", name: { ar: "أرنب", en: "Rabbit" }, frames: [
-    { src: "rabbit-side", flip: true }, { src: "rabbit-q", flip: true }, { src: "rabbit-front" }, { src: "rabbit-q" }, { src: "rabbit-side" }] },
-  { id: "blue", glow: "#3fc2c9", name: { ar: "الأزرق", en: "Blue" }, frames: [
-    { src: "blue-q" }, { src: "blue-front" }, { src: "blue-q", flip: true }] },
-];
+/*
+ * Each figure is a flipbook of real renders, set in the dashboard under Digital figures.
+ * Dragging sideways steps through the angles, like turning a toy in your hand.
+ */
 const TEXT = {
   ar: { drag: "اسحب يمين وشمال عشان تلفّها، واضغط عليها", made: "اتعملت على Nomad Sculpt" },
   en: { drag: "Drag sideways to turn them, tap to squish", made: "Made in Nomad Sculpt" },
 };
 
-function Toy({ fig, lang, seen, delay }: { fig: (typeof FIGURES)[number]; lang: Lang; seen: boolean; delay: number }) {
+function Toy({ fig, seen, delay }: { fig: Figure; seen: boolean; delay: number }) {
   const mid = Math.floor(fig.frames.length / 2);
   const [i, setI] = useState(mid), [squish, setSquish] = useState(0);
   const drag = useRef<{ x: number; start: number; moved: boolean } | null>(null), touched = useRef(false);
@@ -43,16 +40,16 @@ function Toy({ fig, lang, seen, delay }: { fig: (typeof FIGURES)[number]; lang: 
         <i className="toy-shadow" aria-hidden="true" />
         <div key={squish} className={squish ? "toy-body squish" : "toy-body"}>
           {fig.frames.map((f, n) => (
-            <img key={n} src={`/img/toys/${f.src}.webp`} alt={n === mid ? fig.name[lang] : ""} draggable={false} className={(n === i ? "on" : "") + (f.flip ? " flip" : "")} />
+            <img key={n} src={f.src} alt={n === mid ? fig.name : ""} draggable={false} className={(n === i ? "on" : "") + (f.flip ? " flip" : "")} />
           ))}
         </div>
       </div>
-      <figcaption><span>{fig.name[lang]}</span><span className="toy-dots" aria-hidden="true">{fig.frames.map((_, n) => <i key={n} className={n === i ? "on" : ""} />)}</span></figcaption>
+      <figcaption><span>{fig.name}</span><span className="toy-dots" aria-hidden="true">{fig.frames.map((_, n) => <i key={n} className={n === i ? "on" : ""} />)}</span></figcaption>
     </figure>
   );
 }
 
-export default function DigitalShelf({ p, lang }: { p: Project; lang: Lang }) {
+export default function DigitalShelf({ p, lang, figures }: { p: Project; lang: Lang; figures: Figure[] }) {
   const root = useRef<HTMLElement>(null), [seen, setSeen] = useState(false);
   useEffect(() => {
     const el = root.current; if (!el) return; el.classList.add("armed");
@@ -62,11 +59,11 @@ export default function DigitalShelf({ p, lang }: { p: Project; lang: Lang }) {
   return (
     <article className="wall shelf" ref={root}>
       <header>
-        <span className="k">{p.n}</span><h3>{p.title}</h3><span className="material">{TEXT[lang].made}</span>
+        <span className="k">{p.n}</span><h3>{p.title}</h3><span className="material">{p.material || TEXT[lang].made}</span>
         {p.text.map((t) => <p key={t}>{t}</p>)}
         <small className="hint">{TEXT[lang].drag}</small>
       </header>
-      <div className="toys">{FIGURES.map((f, n) => <Toy key={f.id} fig={f} lang={lang} seen={seen} delay={n * 350} />)}</div>
+      <div className="toys">{figures.map((f, n) => <Toy key={f.name + n} fig={f} seen={seen} delay={n * 350} />)}</div>
     </article>
   );
 }
