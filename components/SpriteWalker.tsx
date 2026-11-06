@@ -13,7 +13,7 @@ const SPEAK_AFTER_MS = 1200; // she speaks once the visitor has stopped for a mo
 const POSES = {
   wave: { frames: 6, intro: 2, fps: 5 },
   point: { frames: 5, intro: 2, fps: 1.6 },
-  sculpt: { frames: 6, intro: 0, fps: 2.5 },
+  sculpt: { frames: 6, intro: 0, fps: 3 },
 } as const;
 type Pose = keyof typeof POSES;
 type Zone = "story" | "works" | "toys" | "about" | "contact";
@@ -34,18 +34,34 @@ export default function SpriteWalker() {
   useEffect(() => {
     const el = root.current; if (!el) return;
     const first = el.querySelector<HTMLImageElement>("img")!; // the standing pose
+    const body = el.querySelector<HTMLElement>(".walker-body")!;
     const bubble = el.querySelector<HTMLElement>(".walker-say")!;
     const lang = () => (document.documentElement.lang === "ar" ? "ar" : "en");
 
     const frames: HTMLImageElement[] = []; let ready = 0, shown: HTMLImageElement = first;
-    const add = (src: string) => { const im = document.createElement("img"); im.alt = ""; im.src = src; el.insertBefore(im, bubble); return im; };
+    const add = (src: string) => { const im = document.createElement("img"); im.alt = ""; im.src = src; im.decoding = "async"; body.appendChild(im); return im; };
     for (let i = 1; i <= WALK_FRAMES; i++) { const im = add(`/sprites/heba/walk_${i}.webp`); im.addEventListener("load", () => { ready++; }, { once: true }); frames.push(im); }
     const poses = new Map<Pose, HTMLImageElement[]>();
     const pose = (name: Pose) => {
       if (!poses.has(name)) poses.set(name, Array.from({ length: POSES[name].frames }, (_, i) => add(`/sprites/heba/${name}_${i + 1}.webp`)));
       return poses.get(name)!;
     };
-    const show = (im: HTMLImageElement) => { if (im === shown) return; shown.classList.remove("on"); im.classList.add("on"); shown = im; };
+    /*
+     * Walking swaps frames instantly, in step with the scroll. Standing still, each new frame fades in over
+     * the last one, which stays fully drawn underneath until the fade ends, so the pose moves smoothly
+     * instead of jumping, and never turns see-through halfway.
+     */
+    let fadeTimer = 0;
+    const show = (im: HTMLImageElement, fade = false) => {
+      if (im === shown) return;
+      clearTimeout(fadeTimer);
+      body.querySelectorAll("img.prev").forEach((x) => x.classList.remove("prev"));
+      shown.classList.remove("on", "fade");
+      if (fade) { shown.classList.add("prev"); const old = shown; fadeTimer = window.setTimeout(() => old.classList.remove("prev"), 260); }
+      im.classList.toggle("fade", fade); im.classList.add("on"); shown = im;
+    };
+    // Load the poses shortly after the page settles, so they are ready the first time she stops.
+    const preload = window.setTimeout(() => (Object.keys(POSES) as Pose[]).forEach((n) => pose(n)?.forEach((im) => im.decode().catch(() => {}))), 1500);
 
     // The fade-out lives in CSS, so the bubble always goes away by itself.
     const say = (line: string) => { bubble.textContent = line; bubble.classList.remove("on"); void bubble.offsetWidth; bubble.classList.add("on"); };
@@ -98,22 +114,22 @@ export default function SpriteWalker() {
         el.classList.toggle("flipped", zone === "works" && box.left + box.width / 2 < innerWidth / 2);
       }
       const name = zone ? ZONE_POSE[zone] : undefined, set = name ? pose(name) : null;
-      if (name && set?.every((im) => im.complete && im.naturalWidth)) show(set[frameAt(name, now - restedAt)]);
-      else show(first);
+      if (name && set?.every((im) => im.complete && im.naturalWidth)) show(set[frameAt(name, now - restedAt)], true);
+      else show(first, true);
       if (zone && !spoken.has(zone) && now > quietUntil && now - lastMove > SPEAK_AFTER_MS) { spoken.add(zone); say(LINES[lang()][zone]); quietUntil = now + 2600; }
     }, 80);
 
     update(); addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
     const dirWatch = new MutationObserver(() => { spoken.clear(); onScroll(); }); dirWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
     return () => {
-      stop = true; clearInterval(rest); dirWatch.disconnect();
+      stop = true; clearInterval(rest); clearTimeout(preload); clearTimeout(fadeTimer); dirWatch.disconnect();
       removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll);
       el.querySelectorAll("img").forEach((im) => { if (im !== first) im.remove(); });
     };
   }, []);
   return (
     <div ref={root} className="sprite-walker resting" aria-hidden="true">
-      <img className="on" src="/sprites/heba/stand.webp" alt="" />
+      <div className="walker-body"><img className="on" src="/sprites/heba/stand.webp" alt="" /></div>
       <p className="walker-say" />
     </div>
   );
