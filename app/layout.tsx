@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
 import "@fontsource/ibm-plex-sans/latin-400.css";
-import Script from "next/script";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
@@ -25,8 +24,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" dir="ltr">
       <body>
         {children}
-        {/* Vercel Web Analytics: visitor counts and where they came from. Turn it on in the project's Analytics tab. */}
-        {process.env.VERCEL && <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />}
       </body>
     </html>
   );
