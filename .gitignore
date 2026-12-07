@@ -1,9 +1,11 @@
 node_modules
 .next
+out/
+build/
 public/content/**/*.opt.webp
 public/img/toys/*.opt.webp
 public/video/*.opt.webp
-.env*.local
+.env*
+!.env.example
 .vercel
 *.tsbuildinfo
-.env
